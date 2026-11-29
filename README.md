@@ -115,6 +115,7 @@ classDiagram
 | `Market` | Holds all stocks and moves their prices randomly on each update |
 | `MarketListener` | Interface for anything that wants to hear about price changes |
 | `UserRegistry` | Stores all users and checks logins |
+| `FileManager` | Saves the wallet, holdings and trade history to a text file and loads them at startup |
 | `Holding` | A position, such as "5 shares of AAPL at an average of 100" |
 | `Transaction` | One history entry, such as "BUY 10 AAPL @ 100 at 12:30" |
 | `LoginFrame` | Login window with ID and password fields |
@@ -144,6 +145,7 @@ classDiagram
 | Custom exceptions | The `exceptions` package |
 | Exception handling | `try` / `catch` in `LoginFrame`, `TradePanel` and `ConsoleDemo` |
 | Collections | `ArrayList` for stocks, holdings and transactions |
+| File handling | `FileManager` uses `PrintWriter` and `BufferedReader`, with `finally` to close the file |
 | Packages | `gui`, `model` and `exceptions` |
 | Constructors, `this`, `super` | All model classes |
 
@@ -159,7 +161,8 @@ classDiagram
 - [x] Input validation (invalid quantity exception)
 - [ ] Admin tab (add and remove stocks)
 - [ ] Live price chart
-- [ ] Save and load users, holdings and transactions
+- [x] Save and load wallet, holdings and trade history
+- [ ] Save market prices and new users
 - [ ] Report and demo
 
 ## Getting started
@@ -182,6 +185,8 @@ Demo accounts:
 | Admin | `admin` | `admin123` |
 
 The market lists global stocks (AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA). Prices are in US dollars, start from made-up values and then move randomly every 2 seconds.
+
+A trader's wallet, holdings and history are saved after every trade in `trader1-data.txt`, in the folder you run the program from. Delete that file to start again with $10,000. Market prices are not saved, so they restart from their starting values.
 
 ## Screenshots
 
@@ -240,6 +245,7 @@ tradingsimulation/
 │   │   ├── MarketListener.java
 │   │   ├── Transaction.java
 │   │   ├── UserRegistry.java
+│   │   ├── FileManager.java
 │   │   └── Tradable.java
 │   └── exceptions/
 │       ├── InsufficientFundsException.java

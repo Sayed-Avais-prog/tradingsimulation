@@ -1,0 +1,12 @@
+# compiled files
+bin/
+out/
+*.class
+
+# saved trader data created when the app runs
+*-data.txt
+
+# editor settings
+.idea/
+.vscode/
+*.iml
