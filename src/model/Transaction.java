@@ -23,6 +23,15 @@ public class Transaction {
         this.timestamp = LocalDateTime.now();
     }
 
+    // Used when loading a saved trade, which already has its own time.
+    public Transaction(String type, String symbol, int quantity, double price, LocalDateTime timestamp) {
+        this.type = type;
+        this.symbol = symbol;
+        this.quantity = quantity;
+        this.price = price;
+        this.timestamp = timestamp;
+    }
+
     public String getType() {
         return type;
     }

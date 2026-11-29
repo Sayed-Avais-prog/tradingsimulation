@@ -1,5 +1,6 @@
 package gui;
 
+import model.FileManager;
 import model.Market;
 import model.MarketListener;
 import model.Stock;
@@ -10,10 +11,12 @@ import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
@@ -83,7 +86,7 @@ public class MainFrame extends JFrame implements MarketListener {
     }
 
     // Traders get two more tabs: Trade and Portfolio.
-    private void addTraderTabs(Trader trader) {
+    private void addTraderTabs(final Trader trader) {
         final PortfolioPanel portfolio = new PortfolioPanel(trader, market);
         TradePanel trade = new TradePanel(trader, market, new ActionListener() {
             @Override
@@ -91,10 +94,20 @@ public class MainFrame extends JFrame implements MarketListener {
                 // a trade just happened: update the header and the portfolio tab
                 refreshWallet();
                 portfolio.refresh();
+                saveTrader(trader);
             }
         });
         tabs.addTab("Trade", trade);
         tabs.addTab("Portfolio", portfolio);
+    }
+
+    // Writes the trader's data to a file, and tells the user if that did not work.
+    private void saveTrader(Trader trader) {
+        try {
+            FileManager.save(trader, FileManager.fileNameFor(trader));
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(this, "Your data could not be saved: " + e.getMessage());
+        }
     }
 
     /** Adds one more tab to the window (used for any extra page, e.g. the admin page). */

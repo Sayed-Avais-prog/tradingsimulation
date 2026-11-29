@@ -1,10 +1,13 @@
 import gui.LoginFrame;
 import model.Admin;
+import model.FileManager;
 import model.Market;
 import model.Stock;
 import model.Trader;
 import model.UserRegistry;
 
+import java.io.IOException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
 /**
@@ -15,8 +18,19 @@ import javax.swing.SwingUtilities;
 public class App {
     public static void main(String[] args) {
         final UserRegistry registry = new UserRegistry();
-        registry.addUser(new Trader("trader1", "Nabha", "pass123", 10000));
+        Trader trader = new Trader("trader1", "Nabha", "pass123", 10000);
+        registry.addUser(trader);
         registry.addUser(new Admin("admin", "Boss", "admin123"));
+
+        // Bring back the trader's wallet, holdings and history from last time.
+        try {
+            FileManager.load(trader, FileManager.fileNameFor(trader));
+        } catch (IOException e) {
+            // Stop here, so that the saved file is not overwritten by an empty account.
+            JOptionPane.showMessageDialog(null,
+                    e.getMessage() + "\nFix or delete the file, then start again.");
+            return;
+        }
 
         // Global stocks, with prices in US dollars
         final Market market = new Market();
