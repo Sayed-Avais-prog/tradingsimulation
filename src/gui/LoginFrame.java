@@ -98,7 +98,7 @@ public class LoginFrame extends JFrame {
 
         try {
             User user = registry.login(id, password);
-            new MainFrame(user, market).setVisible(true);
+            new MainFrame(user, market, registry).setVisible(true);
             dispose();                                  // close the login window
         } catch (UserNotFoundException e) {
             messageLabel.setText(e.getMessage());

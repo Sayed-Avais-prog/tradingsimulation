@@ -1,11 +1,13 @@
 package gui;
 
+import model.Admin;
 import model.FileManager;
 import model.Market;
 import model.MarketListener;
 import model.Stock;
 import model.Trader;
 import model.User;
+import model.UserRegistry;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -14,6 +16,7 @@ import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -32,6 +35,7 @@ import javax.swing.table.DefaultTableModel;
  *   - Market tab:    a table of all stocks, refreshed every 2 seconds
  *   - Trade tab:     buy and sell (traders only)
  *   - Portfolio tab: holdings, profit/loss and history (traders only)
+ *   - Admin tab:     add and remove stocks (admins only)
  *
  * A Swing Timer asks the Market to change the prices. The Market then tells
  * every listener (Observer pattern), and MainFrame is one of them, so it
@@ -42,19 +46,24 @@ public class MainFrame extends JFrame implements MarketListener {
 
     private User user;
     private Market market;
+    private UserRegistry registry;           // needed to show the login window again
+    private Timer timer;
 
     private JLabel headerLabel;
     private JTabbedPane tabs;
     private DefaultTableModel tableModel;
 
-    public MainFrame(User user, Market market) {
+    public MainFrame(User user, Market market, UserRegistry registry) {
         this.user = user;
         this.market = market;
+        this.registry = registry;
         buildScreen();
 
         tabs.addTab("Market", buildMarketTab());
         if (user instanceof Trader) {
             addTraderTabs((Trader) user);
+        } else if (user instanceof Admin) {
+            tabs.addTab("Admin", new AdminPanel((Admin) user, market));
         }
 
         refreshTable();
@@ -71,8 +80,19 @@ public class MainFrame extends JFrame implements MarketListener {
 
         headerLabel = new JLabel(" ");
         headerLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
-        headerLabel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
-        add(headerLabel, BorderLayout.NORTH);
+
+        JButton logoutButton = new JButton("Logout");
+        logoutButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                logout();
+            }
+        });
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        header.add(headerLabel, BorderLayout.CENTER);
+        header.add(logoutButton, BorderLayout.EAST);
+        add(header, BorderLayout.NORTH);
 
         tabs = new JTabbedPane();
         add(tabs, BorderLayout.CENTER);
@@ -108,6 +128,14 @@ public class MainFrame extends JFrame implements MarketListener {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, "Your data could not be saved: " + e.getMessage());
         }
+    }
+
+    // Stops the price updates, closes this window and goes back to the login window.
+    private void logout() {
+        timer.stop();
+        market.removeAllListeners();    // the closed window and its tabs no longer need updates
+        dispose();
+        new LoginFrame(registry, market).setVisible(true);
     }
 
     /** Adds one more tab to the window (used for any extra page, e.g. the admin page). */
@@ -146,7 +174,7 @@ public class MainFrame extends JFrame implements MarketListener {
 
     // Starts a Swing Timer that asks the Market to update prices every 2 seconds.
     private void startTimer() {
-        Timer timer = new Timer(UPDATE_INTERVAL_MS, new ActionListener() {
+        timer = new Timer(UPDATE_INTERVAL_MS, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 market.updatePrices();

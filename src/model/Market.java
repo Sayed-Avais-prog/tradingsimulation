@@ -60,6 +60,11 @@ public class Market {
         listeners.add(listener);
     }
 
+    /** Forgets every listener (used at logout, when the main window is closed). */
+    public void removeAllListeners() {
+        listeners.clear();
+    }
+
     public void removeListener(MarketListener listener) {
         listeners.remove(listener);
     }
