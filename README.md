@@ -119,9 +119,10 @@ classDiagram
 | `Holding` | A position, such as "5 shares of AAPL at an average of 100" |
 | `Transaction` | One history entry, such as "BUY 10 AAPL @ 100 at 12:30" |
 | `LoginFrame` | Login window with ID and password fields |
-| `MainFrame` | Main window with tabs (Market, Trade, Portfolio) and a header showing the wallet |
+| `MainFrame` | Main window with tabs, a header showing the wallet, and a Logout button |
 | `TradePanel` | Trade tab: pick a stock, enter a quantity, press Buy or Sell |
 | `PortfolioPanel` | Portfolio tab: wallet, value of shares, profit/loss, holdings and trade history |
+| `AdminPanel` | Admin tab: add a stock or remove the selected one |
 | `InsufficientFundsException` | Thrown when a buy costs more than the wallet holds |
 | `InsufficientSharesException` | Thrown when a sale exceeds the shares owned |
 | `InvalidQuantityException` | Thrown when a quantity is zero, negative or more than we have |
@@ -159,7 +160,7 @@ classDiagram
 - [x] Market tab with live prices (Swing `Timer`)
 - [x] Trade tab and Portfolio tab for traders
 - [x] Input validation (invalid quantity exception)
-- [ ] Admin tab (add and remove stocks)
+- [x] Admin tab (add and remove stocks) and Logout button
 - [ ] Live price chart
 - [x] Save and load wallet, holdings and trade history
 - [ ] Save market prices and new users
@@ -186,7 +187,7 @@ Demo accounts:
 
 The market lists global stocks (AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA). Prices are in US dollars, start from made-up values and then move randomly every 2 seconds.
 
-A trader's wallet, holdings and history are saved after every trade in `trader1-data.txt`, in the folder you run the program from. Delete that file to start again with $10,000. Market prices are not saved, so they restart from their starting values.
+A trader's wallet, holdings and history are saved after every trade in `trader1-data.txt`, in the folder you run the program from. Delete that file to start again with $10,000. Market prices and the stocks added or removed by an admin are not saved, so they reset when the app is restarted.
 
 ## Screenshots
 
@@ -234,7 +235,8 @@ tradingsimulation/
 │   │   ├── LoginFrame.java
 │   │   ├── MainFrame.java
 │   │   ├── TradePanel.java
-│   │   └── PortfolioPanel.java
+│   │   ├── PortfolioPanel.java
+│   │   └── AdminPanel.java
 │   ├── model/
 │   │   ├── User.java
 │   │   ├── Trader.java
