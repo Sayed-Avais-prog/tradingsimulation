@@ -86,12 +86,21 @@ public class AdminPanel extends JPanel implements MarketListener {
                 removeStock();
             }
         });
+        JButton updateButton = new JButton("Update price");
+
+        updateButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                updateStockPrice();
+            }
+        });
 
         form.add(new JLabel("Symbol (letters only):"));
         form.add(symbolField);
-        form.add(new JLabel("Starting price ($):"));
+        form.add(new JLabel("Price ($) for add/update:"));
         form.add(priceField);
         form.add(addButton);
+        form.add(updateButton);
         form.add(removeButton);
         form.add(messageLabel);
 
@@ -133,6 +142,56 @@ public class AdminPanel extends JPanel implements MarketListener {
         showMessage("Added " + symbol + ".", new Color(0, 130, 0));
     }
 
+    private void updateStockPrice() {
+
+        int row = table.getSelectedRow();
+
+        if (row < 0) {
+            showMessage("Select a stock first.", Color.RED);
+            return;
+        }
+
+        String symbol = String.valueOf(
+            tableModel.getValueAt(row, 0)
+        );
+
+        Stock stock = market.findStock(symbol);
+
+        if (stock == null) {
+            showMessage("Stock not found.", Color.RED);
+            return;
+        }
+
+        double newPrice;
+
+        try {
+            newPrice = Double.parseDouble(
+                priceField.getText().trim()
+            );
+        } catch (NumberFormatException e) {
+            showMessage("Enter a valid number.", Color.RED);
+            return;
+        }
+
+        if (!(newPrice >= 1 && newPrice <= 1000000)) {
+            showMessage(
+                "Price must be between 1 and 1,000,000.",
+                Color.RED
+            );
+            return;
+        }
+
+        admin.updatePrice(stock, newPrice);
+
+        refreshTable();
+
+        showMessage(
+            "Updated " + symbol + " to $" +
+            String.format("%.2f", newPrice) + ".",
+            new Color(0, 130, 0)
+        );
+    }
+
     // Called when "Remove selected stock" is pressed.
     private void removeStock() {
         int row = table.getSelectedRow();
@@ -154,9 +213,9 @@ public class AdminPanel extends JPanel implements MarketListener {
             return;
         }
 
-    admin.removeStock(market.getStocks(), symbol);
-    refreshTable();
-    showMessage("Removed " + symbol + ".", new Color(0, 130, 0));
+        admin.removeStock(market.getStocks(), symbol);
+        refreshTable();
+        showMessage("Removed " + symbol + ".", new Color(0, 130, 0));
     }
 
     private void showMessage(String text, Color color) {
