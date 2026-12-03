@@ -15,6 +15,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -140,9 +141,22 @@ public class AdminPanel extends JPanel implements MarketListener {
             return;
         }
         String symbol = String.valueOf(tableModel.getValueAt(row, 0));
-        admin.removeStock(market.getStocks(), symbol);
-        refreshTable();
-        showMessage("Removed " + symbol + ".", new Color(0, 130, 0));
+        int choice = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to remove " + symbol + "?",
+            "Confirm stock removal",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        if (choice != JOptionPane.YES_OPTION) {
+            showMessage("Removal cancelled.", Color.DARK_GRAY);
+            return;
+        }
+
+    admin.removeStock(market.getStocks(), symbol);
+    refreshTable();
+    showMessage("Removed " + symbol + ".", new Color(0, 130, 0));
     }
 
     private void showMessage(String text, Color color) {
