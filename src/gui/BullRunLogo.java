@@ -42,45 +42,44 @@ public final class BullRunLogo implements Icon {
         g.fillRoundRect(1, 1, 62, 62, 18, 18);
 
         g.setColor(GOLD);
-        g.setStroke(new BasicStroke(3.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setStroke(new BasicStroke(4.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         Path2D horns = new Path2D.Double();
-        horns.moveTo(21, 23);
-        horns.curveTo(15, 19, 12, 12, 6, 10);
-        horns.curveTo(8, 18, 12, 25, 20, 29);
-        horns.moveTo(43, 23);
-        horns.curveTo(49, 19, 52, 12, 58, 10);
-        horns.curveTo(56, 18, 52, 25, 44, 29);
+        horns.moveTo(23, 27);
+        horns.curveTo(16, 22, 12, 14, 8, 7);
+        horns.curveTo(7, 17, 12, 25, 22, 31);
+        horns.moveTo(41, 27);
+        horns.curveTo(48, 22, 52, 14, 56, 7);
+        horns.curveTo(57, 17, 52, 25, 42, 31);
         g.draw(horns);
 
         Path2D ears = new Path2D.Double();
-        ears.moveTo(20, 25);
-        ears.lineTo(8, 23);
-        ears.lineTo(16, 35);
+        ears.moveTo(20, 29);
+        ears.lineTo(8, 27);
+        ears.lineTo(17, 39);
         ears.closePath();
-        ears.moveTo(44, 25);
-        ears.lineTo(56, 23);
-        ears.lineTo(48, 35);
+        ears.moveTo(44, 29);
+        ears.lineTo(56, 27);
+        ears.lineTo(47, 39);
         ears.closePath();
         g.fill(ears);
 
         Path2D head = new Path2D.Double();
-        head.moveTo(21, 22);
-        head.curveTo(25, 18, 39, 18, 43, 22);
-        head.curveTo(47, 29, 44, 40, 40, 47);
-        head.lineTo(36, 54);
-        head.curveTo(34, 58, 30, 58, 28, 54);
-        head.lineTo(24, 47);
-        head.curveTo(20, 40, 17, 29, 21, 22);
+        head.moveTo(22, 24);
+        head.curveTo(27, 19, 37, 19, 42, 24);
+        head.lineTo(46, 34);
+        head.curveTo(45, 44, 40, 52, 32, 58);
+        head.curveTo(24, 52, 19, 44, 18, 34);
         head.closePath();
         g.fill(head);
 
         g.setColor(NAVY);
-        g.fillOval(23, 33, 5, 3);
-        g.fillOval(36, 33, 5, 3);
-        g.fillOval(27, 45, 10, 7);
-        g.setColor(GOLD);
-        g.fillOval(29, 47, 2, 2);
-        g.fillOval(33, 47, 2, 2);
+        g.fillOval(23, 36, 4, 3);
+        g.fillOval(37, 36, 4, 3);
+        g.setColor(new Color(225, 151, 48));
+        g.fillOval(22, 44, 20, 10);
+        g.setColor(NAVY);
+        g.fillOval(27, 47, 3, 2);
+        g.fillOval(34, 47, 3, 2);
         g.dispose();
     }
 

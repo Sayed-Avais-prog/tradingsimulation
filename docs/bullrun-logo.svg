@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
   <title id="title">BullRun bull logo</title>
   <rect x="2" y="2" width="124" height="124" rx="32" fill="#141f33"/>
-  <g fill="none" stroke="#f7b83d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
-    <path d="M43 46C31 38 24 24 12 20c4 17 12 29 27 37M85 46c12-8 19-22 31-26-4 17-12 29-27 37"/>
+  <g fill="none" stroke="#f7b83d" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+    <path d="M46 52C32 42 24 28 16 14c-2 20 8 33 27 44M82 52c14-10 22-24 30-38 2 20-8 33-27 44"/>
   </g>
   <g fill="#f7b83d">
-    <path d="m41 49-24-4 16 24zm46 0 24-4-16 24z"/>
-    <path d="M42 43c8-8 36-8 44 0 8 13 3 35-5 49l-8 15c-4 8-12 8-16 0l-8-15c-8-14-13-36-7-49z"/>
+    <path d="m42 56-25-4 19 25zm44 0 25-4-19 25z"/>
+    <path d="M44 46c8-9 32-9 40 0l7 18c-2 20-10 36-27 49C47 100 39 84 37 64z"/>
   </g>
   <g fill="#141f33">
-    <ellipse cx="49" cy="68" rx="5" ry="3"/><ellipse cx="79" cy="68" rx="5" ry="3"/>
-    <ellipse cx="64" cy="94" rx="11" ry="8"/>
+    <ellipse cx="49" cy="72" rx="4" ry="3"/><ellipse cx="79" cy="72" rx="4" ry="3"/>
   </g>
-  <g fill="#f7b83d"><circle cx="60" cy="94" r="2"/><circle cx="68" cy="94" r="2"/></g>
+  <ellipse cx="64" cy="91" rx="20" ry="10" fill="#e19730"/>
+  <g fill="#141f33"><ellipse cx="58" cy="92" rx="3" ry="2"/><ellipse cx="70" cy="92" rx="3" ry="2"/></g>
 </svg>
