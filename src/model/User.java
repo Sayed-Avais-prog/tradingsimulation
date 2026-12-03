@@ -30,10 +30,18 @@ public abstract class User {
     }
 
     public void deposit(double amount) {
+        // Ignore zero or negative deposits so the wallet cannot be reduced here.
+        if (amount <= 0) {
+            return;
+        }
         walletBalance += amount;
     }
 
     public void withdraw(double amount) {
+        // Ignore invalid withdrawals so the wallet never becomes negative here.
+        if (amount <= 0 || amount > walletBalance) {
+            return;
+        }
         walletBalance -= amount;
     }
 
