@@ -5,6 +5,7 @@ out/
 
 # saved trader data created when the app runs
 *-data.txt
+registered-users.txt
 
 # editor settings
 .idea/

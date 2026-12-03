@@ -7,11 +7,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Trader extends User {
+    public static final double STARTING_BALANCE = 10000.0;
+
     private ArrayList<Holding> holdings;
     private ArrayList<Transaction> history;   // all completed trades, oldest first
 
     public Trader(String id, String name, String password, double walletBalance) {
         super(id, name, password, walletBalance);
+        this.holdings = new ArrayList<>();
+        this.history = new ArrayList<>();
+    }
+
+    Trader(String id, String name, PasswordCredential passwordCredential, double walletBalance) {
+        super(id, name, passwordCredential, walletBalance);
         this.holdings = new ArrayList<>();
         this.history = new ArrayList<>();
     }

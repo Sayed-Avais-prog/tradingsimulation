@@ -115,10 +115,11 @@ classDiagram
 | `Market` | Holds all stocks and moves their prices randomly on each update |
 | `MarketListener` | Interface for anything that wants to hear about price changes |
 | `UserRegistry` | Stores all users and checks logins |
+| `PasswordCredential` | Creates salted password hashes and verifies passwords |
 | `FileManager` | Saves the wallet, holdings and trade history to a text file and loads them at startup |
 | `Holding` | A position, such as "5 shares of AAPL at an average of 100" |
 | `Transaction` | One history entry, such as "BUY 10 AAPL @ 100 at 12:30" |
-| `LoginFrame` | Login window with ID and password fields |
+| `LoginFrame` | Login window with ID/password fields and trader registration |
 | `MainFrame` | Main window with tabs, a header showing the wallet, and a Logout button |
 | `TradePanel` | Trade tab: pick a stock, enter a quantity, press Buy or Sell |
 | `PortfolioPanel` | Portfolio tab: wallet, value of shares, profit/loss, holdings and trade history |
@@ -134,6 +135,7 @@ classDiagram
 | Concept | Where |
 |---|---|
 | Abstract class | `User`, with the abstract method `getRole()` |
+| Password hashing | `PasswordCredential` salts and hashes passwords for local storage |
 | Inheritance | `Trader` and `Admin` extend `User` |
 | Polymorphism | A `User` variable can hold a `Trader` or an `Admin` |
 | Interface | `Tradable` (implemented by `Stock`) and `MarketListener` |
@@ -163,7 +165,8 @@ classDiagram
 - [x] Admin tab (add and remove stocks) and Logout button
 - [ ] Live price chart
 - [x] Save and load wallet, holdings and trade history
-- [ ] Save market prices and new users
+- [x] Register new trader accounts and save them between runs
+- [ ] Save market prices
 - [ ] Report and demo
 
 ## Getting started
@@ -185,9 +188,11 @@ Demo accounts:
 | Trader | `trader1` | `pass123` |
 | Admin | `admin` | `admin123` |
 
+Choose **Create Account** on the login window to register a trader. User IDs must be 3–20 letters, numbers, underscores, or hyphens; passwords must be at least 8 characters. New traders start with $10,000. Accounts are saved in `registered-users.txt` with salted password hashes, and each trader's wallet, holdings, and history use a separate `*-data.txt` file. These local data files are ignored by Git.
+
 The market lists global stocks (AAPL, MSFT, GOOGL, AMZN, TSLA, NVDA). Prices are in US dollars, start from made-up values and then move randomly every 2 seconds.
 
-A trader's wallet, holdings and history are saved after every trade in `trader1-data.txt`, in the folder you run the program from. Delete that file to start again with $10,000. Market prices and the stocks added or removed by an admin are not saved, so they reset when the app is restarted.
+Each trader's wallet, holdings and history are saved after every trade in an ID-based data file, in the folder you run the program from. Market prices and the stocks added or removed by an admin are not saved, so they reset when the app is restarted.
 
 ## Screenshots
 
@@ -247,6 +252,7 @@ tradingsimulation/
 │   │   ├── MarketListener.java
 │   │   ├── Transaction.java
 │   │   ├── UserRegistry.java
+│   │   ├── PasswordCredential.java
 │   │   ├── FileManager.java
 │   │   └── Tradable.java
 │   └── exceptions/
