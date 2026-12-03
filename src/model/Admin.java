@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class Admin extends User {
 
     public void addStock(List<Stock> stocks, Stock stock) {
         stocks.add(stock);
+        Collections.sort(stocks);
     }
 
     /** Removes the stock with the given symbol. Returns true if it was found. */

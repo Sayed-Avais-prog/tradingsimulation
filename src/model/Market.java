@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.Random;
 
@@ -32,6 +33,7 @@ public class Market {
 
     public void addStock(Stock stock) {
         stocks.add(stock);
+        Collections.sort(stocks);
     }
 
     /** Removes the stock with the given symbol. Returns true if it was found. */

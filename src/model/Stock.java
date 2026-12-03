@@ -2,7 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
-public class Stock implements Tradable {
+public class Stock implements Tradable, Comparable<Stock> {
     private String symbol;
     private double price;
     private ArrayList<Double> priceHistory;
@@ -31,6 +31,12 @@ public class Stock implements Tradable {
     public void setPrice(double newPrice) {
         this.price = newPrice;
         this.priceHistory.add(newPrice);
+    }
+
+    /** Compares stocks alphabetically by their symbols. */
+    @Override
+    public int compareTo(Stock other) {
+        return symbol.compareTo(other.symbol);
     }
 
     @Override
