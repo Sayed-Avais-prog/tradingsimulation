@@ -10,6 +10,8 @@ import model.Transaction;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import javax.swing.BorderFactory;
@@ -51,6 +53,7 @@ public class PortfolioPanel extends JPanel implements MarketListener {
     private void buildScreen() {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setBackground(UITheme.BACKGROUND);
 
         // Top: three labels side by side
         walletLabel = new JLabel();
@@ -62,10 +65,19 @@ public class PortfolioPanel extends JPanel implements MarketListener {
         profitLabel.setFont(bold);
         JPanel summary = new JPanel(new GridLayout(1, 3, 10, 0));
         summary.setBorder(BorderFactory.createTitledBorder("Summary"));
+        summary.setBackground(UITheme.SURFACE);
         summary.add(walletLabel);
         summary.add(valueLabel);
         summary.add(profitLabel);
         add(summary, BorderLayout.NORTH);
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                int rows = getWidth() < 650 ? 3 : 1;
+                summary.setLayout(new GridLayout(rows, 1, 8, 4));
+                summary.revalidate();
+            }
+        });
 
         // Centre: the two tables, one above the other
         String[] holdingColumns = {"Symbol", "Quantity", "Avg buy price ($)", "Price now ($)", "Value ($)", "Profit / Loss ($)"};
@@ -92,6 +104,7 @@ public class PortfolioPanel extends JPanel implements MarketListener {
     // A table inside a scroll pane, with a title around it.
     private JScrollPane buildTableSection(String heading, DefaultTableModel model) {
         JTable table = new JTable(model);
+        UITheme.styleTable(table);
         table.setRowHeight(22);
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createTitledBorder(heading));
@@ -140,6 +153,7 @@ public class PortfolioPanel extends JPanel implements MarketListener {
         walletLabel.setText("Wallet: $" + String.format("%,.2f", trader.getWalletBalance()));
         valueLabel.setText("Value of shares: $" + String.format("%,.2f", totalValue));
         profitLabel.setText("Profit / Loss: " + signedDollars(totalProfit));
+        profitLabel.setForeground(totalProfit < 0 ? UITheme.LOSS : UITheme.GAIN);
     }
 
     // Formats an amount with the sign in front of the dollar sign: +$12.50 or -$12.50.

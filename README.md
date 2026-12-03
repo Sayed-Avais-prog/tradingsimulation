@@ -169,6 +169,9 @@ classDiagram
 - [ ] Save market prices
 - [ ] Report and demo
 
+## Market data
+
+The Market screen starts in **Simulation** mode. Select **Yahoo Finance** to load the latest available quotes and one month of daily prices for the chart. The app refreshes quotes about once per minute while that source is selected. This uses Yahoo Finance's chart endpoint, which is an undocumented interface; it may be delayed, rate-limited, or changed by the provider. An internet connection is required. If fetching fails, the app keeps the last prices and shows a status message. Switch back to **Simulation** to return to locally generated prices.
 ## Getting started
 
 Requires **JDK 21 or newer**.

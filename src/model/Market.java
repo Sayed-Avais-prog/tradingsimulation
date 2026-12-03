@@ -3,6 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -86,6 +87,22 @@ public class Market {
         notifyListeners();
     }
 
+    /** Applies a batch of external quotes and notifies every market listener once. */
+    public void applyLivePrices(Map<String, Double> prices) {
+        boolean updated = false;
+        for (Map.Entry<String, Double> entry : prices.entrySet()) {
+            Stock stock = findStock(entry.getKey());
+            Double price = entry.getValue();
+            if (stock != null && price != null && price > 0
+                    && !Double.isInfinite(price) && !Double.isNaN(price)) {
+                stock.setPrice(Math.round(price * 100) / 100.0);
+                updated = true;
+            }
+        }
+        if (updated) {
+            notifyListeners();
+        }
+    }
     private void notifyListeners() {
         for (MarketListener listener : listeners) {
             listener.onPricesChanged();
