@@ -2,10 +2,6 @@ package gui;
 
 import exceptions.UserNotFoundException;
 import exceptions.WrongPasswordException;
-import model.Market;
-import model.User;
-import model.UserRegistry;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
@@ -21,6 +17,9 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import model.Market;
+import model.User;
+import model.UserRegistry;
 
 /**
  * The login window supports signing in and creating a trader account.
@@ -83,6 +82,7 @@ public class LoginFrame extends JFrame {
         };
         loginButton.addActionListener(loginAction);
         passwordField.addActionListener(loginAction);
+        idField.addActionListener(loginAction);
         createAccountButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

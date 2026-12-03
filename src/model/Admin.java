@@ -19,6 +19,9 @@ public class Admin extends User {
         stocks.add(stock);
         Collections.sort(stocks);
     }
+    public void updatePrice(Stock stock, double newPrice) {
+        stock.setPrice(newPrice);
+    }
 
     /** Removes the stock with the given symbol. Returns true if it was found. */
     public boolean removeStock(List<Stock> stocks, String symbol) {
