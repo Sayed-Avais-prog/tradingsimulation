@@ -10,21 +10,27 @@ import model.Stock;
 import model.Trader;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
@@ -74,6 +80,7 @@ public class TradePanel extends JPanel implements MarketListener {
     private void buildScreen() {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        setBackground(UITheme.BACKGROUND);
 
         // Left: the table of stocks. Only one row can be selected at a time.
         String[] columns = {"Symbol", "Price ($)"};
@@ -84,6 +91,7 @@ public class TradePanel extends JPanel implements MarketListener {
             }
         };
         table = new JTable(tableModel);
+        UITheme.styleTable(table);
         table.setRowHeight(24);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
@@ -102,11 +110,15 @@ public class TradePanel extends JPanel implements MarketListener {
                 }
             }
         });
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        JScrollPane stockScroll = new JScrollPane(table);
 
         // Right: the form
-        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
-        form.setBorder(BorderFactory.createTitledBorder("Place an order"));
+        JPanel form = new JPanel();
+        form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
+        form.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createTitledBorder("Place an order"),
+                BorderFactory.createEmptyBorder(10, 12, 10, 12)));
+        form.setBackground(UITheme.SURFACE);
 
         stockLabel = new JLabel();
         priceLabel = new JLabel();
@@ -116,15 +128,25 @@ public class TradePanel extends JPanel implements MarketListener {
         walletLabel = new JLabel();
         messageLabel = new JLabel(" ");
 
-        // show the new total while the user types
-        quantityField.addKeyListener(new KeyAdapter() {
+        // Keep the estimate in sync with typing, pasting, or clearing the field.
+        quantityField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void keyReleased(KeyEvent e) {
+            public void insertUpdate(DocumentEvent e) {
+                updateInfo();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateInfo();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
                 updateInfo();
             }
         });
 
         JButton buyButton = new JButton("Buy");
+        UITheme.styleButton(buyButton, true);
+        buyButton.setToolTipText("Buy the selected stock using your wallet balance.");
         buyButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -132,6 +154,8 @@ public class TradePanel extends JPanel implements MarketListener {
             }
         });
         JButton sellButton = new JButton("Sell");
+        UITheme.styleButton(sellButton, false);
+        sellButton.setToolTipText("Sell shares of the selected stock.");
         sellButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -142,20 +166,52 @@ public class TradePanel extends JPanel implements MarketListener {
         buttons.add(buyButton);
         buttons.add(sellButton);
 
+        stockLabel.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 15));
+        stockLabel.setForeground(UITheme.TEXT);
+        priceLabel.setForeground(UITheme.MUTED);
+        totalLabel.setForeground(UITheme.TEXT);
+        ownedLabel.setForeground(UITheme.MUTED);
+        walletLabel.setForeground(UITheme.TEXT);
+        quantityField.setToolTipText("Enter the number of shares to buy or sell.");
+        buttons.setOpaque(false);
+        buttons.setAlignmentX(Component.LEFT_ALIGNMENT);
+        buttons.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
         form.add(stockLabel);
+        form.add(Box.createVerticalStrut(4));
         form.add(priceLabel);
-        form.add(new JLabel("Quantity:"));
-        form.add(quantityField);
+        form.add(Box.createVerticalStrut(12));
+        form.add(UITheme.fieldGroup("QUANTITY (SHARES)", quantityField));
+        form.add(Box.createVerticalStrut(8));
         form.add(totalLabel);
         form.add(ownedLabel);
         form.add(walletLabel);
+        form.add(Box.createVerticalStrut(10));
         form.add(buttons);
+        form.add(Box.createVerticalStrut(8));
         form.add(messageLabel);
 
         JPanel right = new JPanel(new BorderLayout());
-        right.add(form, BorderLayout.NORTH);
+        JScrollPane formScroll = new JScrollPane(form);
+        formScroll.setBorder(null);
+        formScroll.getViewport().setBackground(UITheme.SURFACE);
+        formScroll.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        right.add(formScroll, BorderLayout.CENTER);
         right.setPreferredSize(new Dimension(320, 100));
-        add(right, BorderLayout.EAST);
+
+        final JSplitPane content = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, stockScroll, right);
+        content.setResizeWeight(0.65);
+        content.setContinuousLayout(true);
+        add(content, BorderLayout.CENTER);
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                int orientation = getWidth() < 680
+                        ? JSplitPane.VERTICAL_SPLIT : JSplitPane.HORIZONTAL_SPLIT;
+                if (content.getOrientation() != orientation) {
+                    content.setOrientation(orientation);
+                }
+            }
+        });
     }
 
     // ------------------------------------------------------------ trading

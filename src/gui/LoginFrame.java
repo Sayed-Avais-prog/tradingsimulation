@@ -5,11 +5,16 @@ import exceptions.WrongPasswordException;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Dimension;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JCheckBox;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -38,42 +43,75 @@ public class LoginFrame extends JFrame {
         buildScreen();
     }
 
-    // Creates all the components and adds them to the window.
+    // Builds a calm, centered sign-in card with clear account actions.
     private void buildScreen() {
-        setTitle("BullRun - Login");
+        setTitle("BullRun | Sign in");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+        getContentPane().setBackground(UITheme.BACKGROUND);
 
-        // Top: the title
+        JPanel page = new JPanel(new BorderLayout(0, 18));
+        page.setBackground(UITheme.BACKGROUND);
+        page.setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
+
+        JPanel brand = new JPanel(new GridLayout(0, 1, 0, 5));
+        brand.setOpaque(false);
         JLabel title = new JLabel("BullRun", SwingConstants.CENTER);
-        title.setFont(new Font("SansSerif", Font.BOLD, 28));
-        title.setBorder(BorderFactory.createEmptyBorder(15, 0, 0, 0));
-        add(title, BorderLayout.NORTH);
+        title.setFont(new Font("SansSerif", Font.BOLD, 30));
+        title.setForeground(UITheme.TEXT);
+        JLabel subtitle = new JLabel("Your virtual market, one clear view", SwingConstants.CENTER);
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        subtitle.setForeground(UITheme.MUTED);
+        brand.add(title);
+        brand.add(subtitle);
+        page.add(brand, BorderLayout.NORTH);
 
-        // Middle: labels and text fields in a 2-column grid
-        JPanel form = new JPanel(new GridLayout(2, 2, 10, 10));
-        form.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
+        JPanel card = UITheme.surface();
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        JLabel welcome = new JLabel("Sign in to continue");
+        welcome.setFont(new Font("SansSerif", Font.BOLD, 18));
+        welcome.setForeground(UITheme.TEXT);
         idField = new JTextField();
         passwordField = new JPasswordField();
-        form.add(new JLabel("User ID:"));
-        form.add(idField);
-        form.add(new JLabel("Password:"));
-        form.add(passwordField);
-        add(form, BorderLayout.CENTER);
-
-        // Bottom: login, account creation, and the message label
-        JPanel bottom = new JPanel(new GridLayout(3, 1, 5, 5));
-        bottom.setBorder(BorderFactory.createEmptyBorder(0, 30, 15, 30));
-        JButton loginButton = new JButton("Login");
-        JButton createAccountButton = new JButton("Create Account");
+        card.add(welcome);
+        card.add(Box.createVerticalStrut(16));
+        card.add(UITheme.fieldGroup("USER ID", idField));
+        card.add(Box.createVerticalStrut(12));
+        JPanel passwordGroup = new JPanel(new BorderLayout(0, 5));
+        passwordGroup.setOpaque(false);
+        passwordGroup.add(UITheme.fieldGroup("PASSWORD", passwordField), BorderLayout.CENTER);
+        JCheckBox showPassword = new JCheckBox("Show password");
+        showPassword.setOpaque(false);
+        showPassword.setForeground(UITheme.MUTED);
+        char passwordEcho = passwordField.getEchoChar();
+        showPassword.addActionListener(e -> passwordField.setEchoChar(
+                showPassword.isSelected() ? (char) 0 : passwordEcho));
+        passwordGroup.add(showPassword, BorderLayout.SOUTH);
+        card.add(passwordGroup);
+        card.add(Box.createVerticalStrut(16));
+        JButton loginButton = new JButton("Sign in");
+        JButton createAccountButton = new JButton("Create an account");
+        UITheme.styleButton(loginButton, true);
+        UITheme.styleButton(createAccountButton, false);
+        loginButton.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        createAccountButton.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        loginButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
+        createAccountButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
+        card.add(loginButton);
+        card.add(Box.createVerticalStrut(8));
+        card.add(createAccountButton);
         messageLabel = new JLabel(" ", SwingConstants.CENTER);
-        messageLabel.setForeground(Color.RED);
-        bottom.add(loginButton);
-        bottom.add(createAccountButton);
-        bottom.add(messageLabel);
-        add(bottom, BorderLayout.SOUTH);
+        messageLabel.setForeground(UITheme.LOSS);
+        messageLabel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        card.add(Box.createVerticalStrut(8));
+        card.add(messageLabel);
 
-        // Event handling: both the button and the Enter key run the same code.
+        card.setPreferredSize(new Dimension(420, 380));
+        JPanel cardHolder = new JPanel(new GridBagLayout());
+        cardHolder.setOpaque(false);
+        cardHolder.add(card);
+        page.add(cardHolder, BorderLayout.CENTER);
+        add(page, BorderLayout.CENTER);
+
         ActionListener loginAction = new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -90,10 +128,10 @@ public class LoginFrame extends JFrame {
             }
         });
 
-        setSize(380, 315);
-        setLocationRelativeTo(null);    // centre on screen
+        setMinimumSize(new Dimension(440, 520));
+        setSize(480, 560);
+        setLocationRelativeTo(null);
     }
-
     // Collects new trader details and asks the registry to validate and save them.
     private void createAccount() {
         JTextField newIdField = new JTextField();
@@ -101,15 +139,12 @@ public class LoginFrame extends JFrame {
         JPasswordField newPasswordField = new JPasswordField();
         JPasswordField confirmPasswordField = new JPasswordField();
 
-        JPanel form = new JPanel(new GridLayout(4, 2, 8, 8));
-        form.add(new JLabel("User ID:"));
-        form.add(newIdField);
-        form.add(new JLabel("Your name:"));
-        form.add(nameField);
-        form.add(new JLabel("Password (8+ characters):"));
-        form.add(newPasswordField);
-        form.add(new JLabel("Confirm password:"));
-        form.add(confirmPasswordField);
+        JPanel form = new JPanel(new GridLayout(0, 1, 0, 10));
+        form.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        form.add(UITheme.fieldGroup("USER ID", newIdField));
+        form.add(UITheme.fieldGroup("YOUR NAME", nameField));
+        form.add(UITheme.fieldGroup("PASSWORD (8+ CHARACTERS)", newPasswordField));
+        form.add(UITheme.fieldGroup("CONFIRM PASSWORD", confirmPasswordField));
 
         int result = javax.swing.JOptionPane.showConfirmDialog(this, form,
                 "Create Trader Account", javax.swing.JOptionPane.OK_CANCEL_OPTION,
