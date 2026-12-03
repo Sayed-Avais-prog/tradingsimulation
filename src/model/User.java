@@ -3,13 +3,17 @@ package model;
 public abstract class User {
     private String id;
     private String name;
-    private String password;
+    private PasswordCredential passwordCredential;
     private double walletBalance;
 
     public User(String id, String name, String password, double walletBalance) {
+        this(id, name, PasswordCredential.create(password), walletBalance);
+    }
+
+    protected User(String id, String name, PasswordCredential passwordCredential, double walletBalance) {
         this.id = id;
         this.name = name;
-        this.password = password;
+        this.passwordCredential = passwordCredential;
         this.walletBalance = walletBalance;
     }
 
@@ -26,7 +30,15 @@ public abstract class User {
     }
 
     public boolean checkPassword(String attempt) {
-        return password.equals(attempt);
+        return passwordCredential.matches(attempt);
+    }
+
+    String getPasswordSalt() {
+        return passwordCredential.getSalt();
+    }
+
+    String getPasswordHash() {
+        return passwordCredential.getHash();
     }
 
     public void deposit(double amount) {

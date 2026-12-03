@@ -7,6 +7,7 @@ import model.Trader;
 import model.UserRegistry;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -18,13 +19,17 @@ import javax.swing.SwingUtilities;
 public class App {
     public static void main(String[] args) {
         final UserRegistry registry = new UserRegistry();
-        Trader trader = new Trader("trader1", "Nabha", "pass123", 10000);
+        Trader trader = new Trader("trader1", "Nabha", "pass123", Trader.STARTING_BALANCE);
         registry.addUser(trader);
         registry.addUser(new Admin("admin", "Boss", "admin123"));
 
-        // Bring back the trader's wallet, holdings and history from last time.
+        // Restore each saved trader account and its wallet, holdings, and history.
         try {
             FileManager.load(trader, FileManager.fileNameFor(trader));
+            ArrayList<Trader> registeredTraders = registry.loadRegisteredTraders();
+            for (Trader registeredTrader : registeredTraders) {
+                FileManager.load(registeredTrader, FileManager.fileNameFor(registeredTrader));
+            }
         } catch (IOException e) {
             // Stop here, so that the saved file is not overwritten by an empty account.
             JOptionPane.showMessageDialog(null,
