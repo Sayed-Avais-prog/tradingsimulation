@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">BullRun bull logo</title>
+  <rect x="2" y="2" width="124" height="124" rx="32" fill="#141f33"/>
+  <g fill="none" stroke="#f7b83d" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+    <path d="M43 46C31 38 24 24 12 20c4 17 12 29 27 37M85 46c12-8 19-22 31-26-4 17-12 29-27 37"/>
+  </g>
+  <g fill="#f7b83d">
+    <path d="m41 49-24-4 16 24zm46 0 24-4-16 24z"/>
+    <path d="M42 43c8-8 36-8 44 0 8 13 3 35-5 49l-8 15c-4 8-12 8-16 0l-8-15c-8-14-13-36-7-49z"/>
+  </g>
+  <g fill="#141f33">
+    <ellipse cx="49" cy="68" rx="5" ry="3"/><ellipse cx="79" cy="68" rx="5" ry="3"/>
+    <ellipse cx="64" cy="94" rx="11" ry="8"/>
+  </g>
+  <g fill="#f7b83d"><circle cx="60" cy="94" r="2"/><circle cx="68" cy="94" r="2"/></g>
+</svg>
